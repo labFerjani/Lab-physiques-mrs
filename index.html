@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TP : mouvement rectiligne sinusoïdal</title>
+<meta name="claude:search" content="Fiche de TP sur le mouvement rectiligne sinusoïdal avec un pendule élastique vertical. Simulation animée reliant le ressort, le vecteur tournant et la sinusoïde x(t).">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#0a2540;background:#fff linear-gradient(#0891b214 1px,transparent 1px) 0 0/22px 22px}
+main{max-width:860px;margin:auto;padding:12px}
+header{display:flex;gap:12px;align-items:center;background:#0a2540;color:#fff;border-bottom:4px solid #0891b2;padding:12px;border-radius:12px 12px 0 0}
+header b{letter-spacing:3px;display:block}header span{color:#ffa05c;font-size:13px}
+h1{font-size:22px;color:#d9480f}h2{font-size:18px;border-bottom:2px solid #0891b2;margin-top:22px}
+canvas{width:100%;background:#081a2e;border-radius:10px;display:block}
+.cmd{display:flex;flex-wrap:wrap;gap:10px 18px;padding:10px 0;align-items:center}
+button,select{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid #0891b2}
+button{background:#0891b2;color:#fff}input{accent-color:#0891b2;vertical-align:middle;width:120px}
+.card{background:#e6f7fb;border-left:4px solid #0891b2;padding:8px 12px;border-radius:8px;margin:8px 0}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #0a2540;padding:8px;text-align:center}
+.v{display:inline-block;position:relative;font-style:italic}.v:after{content:"→";position:absolute;left:0;right:0;top:-.75em;font-size:.75em;font-style:normal;text-align:center}
+.r{border-bottom:1px dotted #555;height:28px}
+footer{text-align:center;background:#0a2540;color:#fff;padding:10px;margin-top:20px;border-radius:0 0 12px 12px;font-size:13px}
+@media print{.cmd{display:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr,.card{break-inside:avoid}}
+</style></head><body><main>
+<header><svg width="48" height="48" viewBox="-24 -24 48 48"><circle r="22" fill="#0a2540" stroke="#0891b2" stroke-width="2"/><g fill="none" stroke="#22d3ee"><ellipse rx="17" ry="6"/><ellipse rx="17" ry="6" transform="rotate(60)"/><ellipse rx="17" ry="6" transform="rotate(120)"/></g><circle r="4" fill="#d9480f"/></svg>
+<div><b>LABO PHYSIQUE</b><span>BY RAFIK FERJANI</span></div></header>
+<h1>TP : mouvement rectiligne sinusoïdal (pendule élastique)</h1>
+<p>Nom et prénom : …………………………… Classe : ………… N° : ……</p>
+<h2>1. Objectifs</h2>
+<ul><li>Reconnaître un mouvement rectiligne sinusoïdal.</li><li>Déterminer l’amplitude X<sub>m</sub>, la période T, la pulsation ω et la phase initiale φ.</li><li>Associer au mouvement un vecteur tournant.</li></ul>
+<h2>2. Dispositif</h2>
+<p>Un ressort vertical à spires non jointives, fixé par son extrémité supérieure, porte un solide (S). On écarte (S) de sa position d’équilibre O, puis on le laisse osciller. Le mouvement est repéré sur l’axe vertical (Oy) orienté vers le haut. Les frottements sont négligés.</p>
+<h2>3. Simulation</h2>
+<canvas id="c" width="640" height="340"></canvas>
+<div class="cmd"><button id="p">Pause</button><button id="z">Réinitialiser</button>
+<label>X<sub>m</sub> <input id="X" type="range" min="2" max="6" step="1" value="4"> <output id="Xo"></output></label>
+<label>T <input id="T" type="range" min="1" max="4" step="0.5" value="2"> <output id="To"></output></label>
+<label>φ <select id="f"><option value="0">0</option><option value="0.5">π/2</option><option value="1">π</option><option value="-0.5">−π/2</option></select> rad</label>
+<label>Ralenti <input id="s" type="checkbox" style="width:auto"></label></div>
+<div class="card">Le vecteur <span class="v">OM</span>, de norme ‖<span class="v">OM</span>‖ = X<sub>m</sub>, tourne dans le sens direct à la vitesse angulaire ω. La projection de M sur (Oy) est à chaque instant égale à l’élongation : <b>x(t) = X<sub>m</sub> sin(ωt + φ)</b>, avec <b>ω = 2π/T</b>.</div>
+<h2>4. Manipulation</h2>
+<p><b>a.</b> Régler X<sub>m</sub> = 4 cm, T = 2 s, φ = 0. Quelle est la nature de la trajectoire de (S) ? Celle de la courbe x(t) ?</p><div class="r"></div><div class="r"></div>
+<p><b>b.</b> Mettre en pause à différents instants et compléter (utiliser le ralenti).</p>
+<table><tr><th>t (s)</th><td>0</td><td>T/4</td><td>T/2</td><td>3T/4</td><td>T</td></tr><tr><th>x (cm)</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>ωt + φ (rad)</th><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p><b>c.</b> Faire varier X<sub>m</sub>, puis T. La période dépend-elle de l’amplitude dans cette simulation ? Comment évoluent le cercle et la sinusoïde ?</p><div class="r"></div><div class="r"></div>
+<p><b>d.</b> Pour chaque valeur de φ, noter la position et le sens du mouvement à t = 0.</p>
+<table><tr><th>φ (rad)</th><th>0</th><th>π/2</th><th>π</th><th>−π/2</th></tr><tr><th>x(0)</th><td></td><td></td><td></td><td></td></tr><tr><th>Sens</th><td></td><td></td><td></td><td></td></tr></table>
+<h2>5. Exploitation</h2>
+<p><b>1.</b> Pour X<sub>m</sub> = 4 cm, T = 2 s et φ = π/2, écrire x(t) en unités SI.</p><div class="r"></div>
+<p><b>2.</b> En déduire l’expression de la vitesse v(t) et sa valeur maximale.</p><div class="r"></div><div class="r"></div>
+<p><b>3.</b> Déterminer a(t) et montrer que a = −ω²x.</p><div class="r"></div><div class="r"></div>
+<h2>6. Conclusion</h2><div class="r"></div><div class="r"></div><div class="r"></div>
+<footer>LABO PHYSIQUE · BY RAFIK FERJANI · Prof : M. Rafik Ferjani</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),g=$('c').getContext('2d');
+let t=0,last=null,run=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const O=170,cx=245,gx=360,gw=260;
+function line(a,b,c,d,col,w=1.5,dash=[]){g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash);g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke();g.setLineDash([])}
+function dot(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function txt(s,x,y,col='#fff'){g.fillStyle=col;g.font='15px system-ui';g.fillText(s,x,y)}
+function draw(){
+const X=+$('X').value,T=+$('T').value,ph=$('f').value*Math.PI,w=2*Math.PI/T,A=X*18,a=w*t+ph,y=O-A*Math.sin(a),mx=cx+A*Math.cos(a);
+$('Xo').value=X+' cm';$('To').value=T+' s';
+g.clearRect(0,0,640,340);
+line(20,O,630,O,'#ffffff55',1,[3,4]);
+line(30,18,110,18,'#fff',4);
+g.beginPath();g.moveTo(70,18);const end=y-18;
+for(let i=1;i<=18;i++)g.lineTo(70+(i<18?(i%2?14:-14):0),18+(end-18)*i/18);
+g.strokeStyle='#cbd5e1';g.lineWidth=2;g.stroke();
+g.fillStyle='#d9480f';g.fillRect(50,end,40,36);txt('(S)',60,y+5);txt('O',25,O-5);
+g.beginPath();g.arc(cx,O,A,0,7);g.strokeStyle='#22d3ee66';g.stroke();
+line(cx,330,cx,20,'#fff');line(gx,330,gx,20,'#fff');line(cx-4,26,cx,18,'#fff');line(gx-4,26,gx,18,'#fff');
+txt('y',cx+8,24);txt('x (cm)',gx+8,24);txt('t (s)',605,O-9);
+line(cx,O,mx,y,'#22d3ee',3);
+const h=Math.atan2(y-O,mx-cx);for(const d of[-.4,.4])line(mx,y,mx-11*Math.cos(h+d),y-11*Math.sin(h+d),'#22d3ee',3);
+txt('M',mx+6,y-6,'#22d3ee');
+const span=3*T,tm=t%span,base=t-tm,px=gx+tm/span*gw;
+g.beginPath();for(let u=0;u<=tm;u+=span/300)g.lineTo(gx+u/span*gw,O-A*Math.sin(w*(base+u)+ph));
+g.strokeStyle='#ffa05c';g.lineWidth=2.5;g.stroke();
+for(let k=1;k<=3;k++){const q=gx+k*gw/3;line(q,O-4,q,O+4,'#fff');txt(k>1?k+'T':'T',q-8,O+18)}
+for(const s of[1,-1]){line(gx-4,O-s*A,gx+gw,O-s*A,'#ffffff44',1,[2,5]);txt((s>0?'+':'−')+X,gx-28,O-s*A+5)}
+line(90,y,px,y,'#ffd166',1,[6,4]);dot(cx,y,5,'#ffd166');dot(px,y,6,'#ffa05c');
+txt('t = '+t.toFixed(2)+' s     x = '+(X*Math.sin(a)).toFixed(2)+' cm',gx-20,335,'#ffd166');
+}
+function loop(n){if(run&&last!==null)t+=Math.min(.1,(n-last)/1000)*($('s').checked?.25:1);last=n;draw();requestAnimationFrame(loop)}
+const lab=()=>$('p').textContent=run?'Pause':'Lecture';lab();
+$('p').onclick=()=>{run=!run;lab()};
+$('z').onclick=()=>{t=0};
+for(const i of['X','T','f'])$(i).oninput=()=>{t=0};
+requestAnimationFrame(loop);
+</script></body></html>
